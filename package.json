@@ -1,0 +1,1 @@
+{"name":"exile-rates","type":"module","private":true,"scripts":{"dev":"node --use-env-proxy dev.js","test":"node --test test.js","build":"node build.js"}}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exile Rates — Конвертер валют Path of Exile 2</title>
+<meta name="description" content="Рыночные курсы валют PoE 2 по лигам, конвертер и история цен за неделю.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head><body>
+<header><div class="wrap bar">
+<a class="brand" href="./"><img src="mark.svg" alt="">Exile<span>Rates</span></a>
+<nav><button id="converter" class="active"><i data-icon="swap"></i>Конвертер</button><button id="favorites"><i data-icon="star"></i>Избранное</button></nav>
+<button id="league" class="control"><i data-icon="shield"></i><span id="lg"></span><i data-icon="down"></i></button>
+<button class="icon" id="settings" aria-label="Настройки" title="Настройки"><i data-icon="settings"></i></button>
+</div></header>
+<div class="scene"></div>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Path of Exile 2<span></span></div>
+<h1>Конвертер валют</h1>
+<div class="status"><button id="auto" title="Настроить автообновление"><b></b><span></span></button><em></em><button id="stamp" title="Источник и время котировок">Загрузка данных…</button><button class="icon" id="refresh" aria-label="Обновить курсы" title="Обновить курсы"><i data-icon="refresh"></i></button></div>
+</section>
+<section class="panel" aria-label="Конвертер">
+<div class="orn"></div><div class="orn"></div><div class="orn"></div><div class="orn"></div>
+<div class="fields">
+<div><label for="amount">Отдаёте</label><div class="field"><input id="amount" inputmode="decimal" autocomplete="off" value="1" maxlength="18"><button class="picker" id="from"></button></div></div>
+<button class="switch" id="swap" aria-label="Поменять валюты местами" title="Поменять валюты местами"><i data-icon="swap"></i></button>
+<div><label for="output">Получаете</label><div class="field"><input id="output" inputmode="decimal" autocomplete="off" maxlength="18"><button class="picker" id="to"></button></div></div>
+</div>
+<div class="detail"><div><span id="ratio"></span><button id="copy" class="icon" title="Скопировать курс" aria-label="Скопировать курс"><i data-icon="copy"></i></button></div><button id="graph"><i data-icon="graph"></i>График курса</button></div>
+</section>
+<section class="market" id="market">
+<div class="tools"><h2>Курсы валют</h2>
+<label class="search"><i data-icon="search"></i><input type="search" id="query" placeholder="Поиск валюты" aria-label="Поиск валюты"></label>
+<button id="base" class="control"></button>
+</div>
+<div class="table">
+<div class="row head">
+<button data-sort="name">Валюта</button>
+<button data-sort="price">Цена</button>
+<button data-sort="day">За 24 ч</button>
+<span>График за 7 дней</span>
+</div>
+<div id="rows"></div>
+</div>
+</section>
+<footer><button id="source"></button><button id="help">Как считается курс?</button></footer>
+</main>
+<dialog><div class="dialog-title"><h2></h2><button aria-label="Закрыть" id="close" class="icon"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<div role="status" id="toast"></div>
+</body></html>
